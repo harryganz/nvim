@@ -15,11 +15,12 @@ navigation, autocompletion, and debugging.
 ## Organization
 
 The init.lua is the entrance point which loads: 
-1. lua/config/options.lua - Global options and keymaps 
+1. lua/config/options.lua - Global options and the leader key
 2. lua/config/lazy.lua - Entry point to load plugins using lazy.nvim
-3. lua/config/keymaps.lua - Contains all custom key mappings
+3. lua/config/keymaps.lua - Contains all custom key mappings, including plugin keymaps
+4. lua/config/lsps.lua - Enables every language server configured in lsp/\*.lua
 
-The plugin spec and plugin specific keymaps are in lua/plugins/\*.lua.
+The plugin specs are in lua/plugins/\*.lua (one plugin per file).
 
 ## Dependencies
 
@@ -48,7 +49,7 @@ Neovim and typing `:echo stpath("config")`. When you open neovim it should autom
 * nvim-treesitter/nvim-treesitter - Syntax parsing/highlighting
 * folke/trouble.nvim - Diagnostics/LSP dialog UI
 * akinsho/toggleterm.nvim - Open terminal windows 
-* tpop/vim-fugitive - Git integration (vimscript)
+* tpope/vim-fugitive - Git integration (vimscript)
 
 ## Custom Keymaps 
 
