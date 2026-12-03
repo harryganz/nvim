@@ -63,9 +63,25 @@ README.md                Human-facing overview and keymap table
    mason-lspconfig integration).
 4. Use real Neovim filetype names in `filetypes` (`javascript`, not `js`).
 
-Currently configured servers: clangd, cspell-lsp, dockerls, emmet,
-gopls, jdtls, ruby-lsp, superhtml, typescript-language-server,
-vscode-css-language-server, yaml-language-server.
+Currently configured servers: arduino-language-server, clangd, cspell-lsp,
+dockerls, emmet, gopls, jdtls, ruby-lsp, superhtml,
+typescript-language-server, vscode-css-language-server, yaml-language-server.
+
+### Arduino vs clangd
+
+Both `arduino-language-server` and `clangd` list the `c` and `cpp` filetypes,
+so each uses a `root_dir` function to decide which buffers it takes.
+`lua/config/arduino.lua` provides `sketch_root(bufnr)`, which finds the
+enclosing sketch: a folder `<dir>` that contains `<dir>.ino`.
+- Inside a sketch (`.ino`, plus its `.h`/`.cpp` files): only
+  arduino-language-server attaches, because plain clangd can't resolve
+  `Arduino.h` or the board defines.
+- Everywhere else: only clangd attaches, rooted at the nearest `Makefile` or
+  `.git`.
+
+arduino-language-server needs `arduino-cli` on `$PATH` (Mason doesn't provide
+it) and the board's core installed. The default board is set by `-fqbn` in
+`lsp/arduino-language-server.lua`.
 
 ### Debugging (nvim-dap)
 

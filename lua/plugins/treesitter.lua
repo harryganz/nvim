@@ -1,9 +1,9 @@
 -- Parsers to install up front (no-op for ones already installed)
 local ensure_installed = {
-    "bash", "c", "css", "csv", "cue", "diff", "go", "haskell", "helm", "html", "java", "javadoc",
-    "javascript", "jsdoc", "json", "kotlin", "liquid", "lua", "luadoc", "make", "markdown",
-    "markdown_inline", "nginx", "python", "r", "regex", "ruby", "scala", "scss", "sql", "terraform",
-    "toml", "tsv", "typescript", "vim", "vimdoc", "xml", "yaml",
+    "arduino", "bash", "c", "cpp", "css", "csv", "cue", "diff", "go", "haskell", "helm", "html",
+    "java", "javadoc", "javascript", "jsdoc", "json", "kotlin", "liquid", "lua", "luadoc", "make",
+    "markdown", "markdown_inline", "nginx", "python", "r", "regex", "ruby", "scala", "scss", "sql",
+    "terraform", "toml", "tsv", "typescript", "vim", "vimdoc", "xml", "yaml",
 }
 
 -- Start treesitter highlighting for a buffer if a parser is available
